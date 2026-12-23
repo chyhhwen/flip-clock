@@ -1,9 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>毛玻璃翻頁時鐘</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap&text=%200123456789%3A%2BUTC%C3%B7%E5%B9%B4%E6%9C%88%E6%97%A5%E6%98%9F%E6%9C%9F%E5%9B%9B%E5%8F%B0%E5%8C%97%E6%99%82%E9%96%93%E9%AC%A7%E9%90%98%E8%A8%AD%E5%AE%9A%E9%96%8B%E5%95%9F%E4%BE%9D%EF%BC%8C%E6%AF%8F%E5%A4%A9%E9%80%99%E5%80%8B%E9%9F%BF%E3%80%82%E5%88%86%E9%A0%81%E8%A6%81%E4%BF%9D%E6%8C%81%E8%91%97%E8%A9%A6%E8%81%BD%E5%AE%8C%E6%88%90%E9%BB%9E%E4%B8%80%E4%B8%8B%E7%95%AB%E9%9D%A2%E5%B0%B1%E6%9C%83%E6%92%AD%E6%94%BE%E6%8F%90%E7%A4%BA%E9%9F%B3%E5%81%9C%E6%AD%A2%E5%B0%8F%E9%A1%AF%E7%A7%92%E6%95%B8%E5%85%A8%E8%9E%A2%E5%B9%95%E4%BA%8C%E4%B8%89%E4%BA%94%E5%85%AD%E4%B8%8A%E5%8D%88%E7%B5%90%E6%9D%9F%C2%B7%E7%94%A8%E8%81%B2">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Layout: a true-black room; three frosted split-flap pairs in one centred row (three stacked rows on tall
    screens); the date beneath; a dock pinned to the bottom holding the control pill (fades while the pointer
@@ -44,7 +41,13 @@
   --nudge: 0em;   /* optical centring of the digits on the seam; re-measured from the loaded font */
 }
 
-html { height: 100%; box-sizing: border-box; background: var(--ink); }
+html {
+  height: 100%;
+  box-sizing: border-box;
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  background: var(--ink);
+}
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: inherit; }
 body {
   height: 100%;
@@ -421,6 +424,11 @@ body.ringing .colon.dim { opacity: 1; }
   border: 0;
 }
 </style>
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap&text=%200123456789%3A%2BUTC%C3%B7%E5%B9%B4%E6%9C%88%E6%97%A5%E6%98%9F%E6%9C%9F%E5%9B%9B%E5%8F%B0%E5%8C%97%E6%99%82%E9%96%93%E9%AC%A7%E9%90%98%E8%A8%AD%E5%AE%9A%E9%96%8B%E5%95%9F%E4%BE%9D%EF%BC%8C%E6%AF%8F%E5%A4%A9%E9%80%99%E5%80%8B%E9%9F%BF%E3%80%82%E5%88%86%E9%A0%81%E8%A6%81%E4%BF%9D%E6%8C%81%E8%91%97%E8%A9%A6%E8%81%BD%E5%AE%8C%E6%88%90%E9%BB%9E%E4%B8%80%E4%B8%8B%E7%95%AB%E9%9D%A2%E5%B0%B1%E6%9C%83%E6%92%AD%E6%94%BE%E6%8F%90%E7%A4%BA%E9%9F%B3%E5%81%9C%E6%AD%A2%E5%B0%8F%E9%A1%AF%E7%A7%92%E6%95%B8%E5%85%A8%E8%9E%A2%E5%B9%95%E4%BA%8C%E4%B8%89%E4%BA%94%E5%85%AD%E4%B8%8A%E5%8D%88%E7%B5%90%E6%9D%9F%C2%B7%E7%94%A8%E8%81%B2">
 
 <div class="light" aria-hidden="true"><i></i><i></i></div>
 
@@ -527,7 +535,7 @@ body.ringing .colon.dim { opacity: 1; }
   const FALL = 0.82;     // share of DUR spent falling; the rest is the small bounce on landing
   const DEPTH = 4.4;     // perspective distance, in half-card heights
   const STAGGER = 55;    // ms between neighbouring digits when several change at once
-  const RING_SOUND_SECONDS = 60;   // the tone stops by itself after a minute; the red flashing stays until stopped
+  const RING_SOUND_SECONDS = 600;   // the tone stops by itself after ten minutes; the red flashing stays until stopped
 
   const root = document.documentElement;
   const face = document.getElementById('face');
@@ -691,6 +699,14 @@ body.ringing .colon.dim { opacity: 1; }
   const pad = n => (n < 10 ? '0' : '') + n;
   let lastDate = '', lastSpoken = '';
 
+  // Spare OLED screens from burn-in: once a minute the clock moves one pixel, back and forth across
+  // 24px sideways and 17px up and down. The page keeps at least 16px clear on each side.
+  function drift() {
+    const minute = Math.floor(Date.now() / 60000);
+    const sweep = n => Math.abs(minute % (2 * n) - n);
+    face.style.transform = 'translate(' + (sweep(24) - 12) + 'px, ' + (sweep(17) - 8) + 'px)';
+  }
+
   function render(animate, now) {
     const t = taipei(now === undefined ? Date.now() : now);
     const digits = digitsFor(t, state.h12);
@@ -702,7 +718,7 @@ body.ringing .colon.dim { opacity: 1; }
     const date = t.date + (state.h12 ? ' ' + (t.h < 12 ? '上午' : '下午') : '');
     if (date !== lastDate) { dateEl.textContent = date; lastDate = date; }
     const spoken = '台北時間 ' + pad(t.h) + ':' + pad(t.m);
-    if (spoken !== lastSpoken) { spokenEl.textContent = spoken; lastSpoken = spoken; }
+    if (spoken !== lastSpoken) { spokenEl.textContent = spoken; lastSpoken = spoken; drift(); }
   }
 
   let timer = 0;
